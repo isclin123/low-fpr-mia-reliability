@@ -16,6 +16,7 @@ Main entry points:
 - Final CI hardening: `run_final_ci_hardening.py`
 - Q1 stronger-score appendix: `run_q1_stronger_score_appendix.py`
 - Q1 label-uncertainty stress test: `run_q1_label_uncertainty_stress.py`
+- Manuscript v2 tie-block (interpolation-regime) analysis: `tie_block_analysis.py`; Table 5 rows: `make_table5.py`
 
 Important code:
 - `src/mia_eval/data.py`
