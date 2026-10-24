@@ -3,23 +3,17 @@
   <a href="./README.zh-CN.md"><img alt="中文" src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-green"></a>
 </p>
 
-# Finite-Sample Reliability of Low-FPR Membership Inference Audits: Reproducibility Package
+# Finite-Sample Reliability of Low-FPR Membership Inference Audits
 
-Version: v1.0.0
+Paper: [`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf) (working paper, October 2026)
 
-Date: 2026-06-05
+Author: Sicheng Yi, Binghamton University
 
-Creator: Sicheng Yi
-
-DOI: https://doi.org/10.5281/zenodo.20552369
-
-Preprint DOI: https://doi.org/10.5281/zenodo.20552862
-
-This archive supports the manuscript "Finite-Sample Reliability of Low-FPR Membership Inference Audits". It contains the project-authored code, reproduction commands, lightweight processed/split arrays, score arrays, final derived tables, figure source outputs, appendix-check outputs, and manuscript-support documentation needed to inspect the reported finite-sample low-FPR membership-inference audit results.
+This repository supports the paper "Finite-Sample Reliability of Low-FPR Membership Inference Audits". It contains the project-authored code, reproduction commands, lightweight processed/split arrays, score arrays, final derived tables, figure source outputs, appendix-check outputs, and manuscript-support documentation needed to inspect the reported finite-sample low-FPR membership-inference audit results.
 
 ## Scope
 
-The archive supports the arXiv submission version of the manuscript. It is intended as a durable reproducibility package, not as a redistribution of the original third-party raw datasets.
+The repository is a reproducibility package for the paper, not a redistribution of the original third-party raw datasets. The October 2026 tie-block analysis (Section 5.3 and Table 5 of the paper) is in `analysis/tie_block_analysis.py`.
 
 Included materials:
 
@@ -29,14 +23,14 @@ Included materials:
 - main expanded-grid score arrays, metrics, confidence intervals, subsampling outputs, and sample-size requirement summaries, excluding trained model caches;
 - final main tables, appendix tables, expanded figures, Q1 appendix figures, diagnostics, and figure captions under `figures_tables/`;
 - Q1 reference-centered score, bounded shadow-model score, tie-rule, split/seed, label-uncertainty, ExtraTrees sanity, and final CI hardening outputs;
-- final manuscript PDF/TeX for traceability.
+- the current paper PDF under `paper/`, and the June 2026 manuscript PDF/TeX under `release/manuscript_package/` for traceability.
 
 Excluded materials:
 
 - raw third-party dataset files from UCI or scikit-learn;
 - trained model cache files under `analysis/results/*/models/`, which are large and regenerable from documented commands;
 - transient build files, Python caches, and local temporary files.
-- packaged submission zip files, which are omitted from this GitHub mirror because the archival release is already available on Zenodo.
+- packaged submission zip files.
 
 ## Reproduction Entry Points
 
@@ -57,10 +51,6 @@ Project-authored code is released under the MIT License. Project-authored docume
 
 ## Citation
 
-If you use this reproducibility package, cite the archived Zenodo record:
+If you use this code or the paper, please cite:
 
-Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits: Reproducibility Package. Zenodo. https://doi.org/10.5281/zenodo.20552369
-
-Associated preprint:
-
-Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Zenodo. https://doi.org/10.5281/zenodo.20552862
+Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Working paper, 2026. https://github.com/isclin123/low-fpr-mia-reliability

@@ -3,23 +3,17 @@
   <a href="./README.zh-CN.md"><img alt="中文" src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-green"></a>
 </p>
 
-# 低误报率成员推断审计的有限样本可靠性：复现包
+# 低误报率成员推断审计的有限样本可靠性
 
-版本：v1.0.0
+论文：[`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf)（working paper，2026 年 10 月）
 
-日期：2026-06-05
-
-作者：Sicheng Yi
-
-复现包 DOI：https://doi.org/10.5281/zenodo.20552369
-
-预印本 DOI：https://doi.org/10.5281/zenodo.20552862
+作者：Sicheng Yi，Binghamton University
 
 本仓库支持论文《Finite-Sample Reliability of Low-FPR Membership Inference Audits》。仓库包含项目作者编写的代码、复现命令、轻量级处理后数据/划分数组、score arrays、最终派生表格、图表源输出、附录检查输出，以及用于检查论文中低误报率成员推断审计结果的支撑文档。
 
 ## 范围
 
-本仓库对应论文的 arXiv 投稿版本，定位是一个可浏览、可复现的 GitHub 镜像。正式归档版本以 Zenodo 复现包 DOI 为准。本仓库不是原始第三方数据集的再分发。
+本仓库是论文的复现包，不是原始第三方数据集的再分发。2026 年 10 月新增的 tie-block 分析（论文第 5.3 节和表 5）在 `analysis/tie_block_analysis.py`。
 
 包含内容：
 
@@ -29,14 +23,14 @@
 - expanded-grid score arrays、metrics、confidence intervals、subsampling 输出和样本量需求摘要，不包含训练模型缓存；
 - `figures_tables/` 下的最终主文表格、附录表格、扩展图、Q1 附录图、诊断图和图注；
 - Q1 reference-centered score、bounded shadow-model score、tie-rule、split/seed、label-uncertainty、ExtraTrees sanity 和 final CI hardening 输出；
-- 用于追踪版本的最终论文 PDF/TeX。
+- `paper/` 下的当前论文 PDF，以及 `release/manuscript_package/` 下用于追踪版本的 2026 年 6 月稿件 PDF/TeX。
 
 不包含内容：
 
 - 来自 UCI 或 scikit-learn 的原始第三方数据文件；
 - `analysis/results/*/models/` 下的大型训练模型缓存，这些文件可由文档中的命令重新生成；
 - 临时构建文件、Python 缓存和本地临时文件；
-- 打包投稿 zip 文件。GitHub 镜像中省略这些文件，因为正式归档包已经发布在 Zenodo。
+- 打包投稿 zip 文件。
 
 ## 复现入口
 
@@ -57,10 +51,6 @@
 
 ## 引用
 
-如果使用本复现包，请引用归档的 Zenodo 记录：
+如果使用本仓库的代码或论文，请引用：
 
-Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits: Reproducibility Package. Zenodo. https://doi.org/10.5281/zenodo.20552369
-
-关联预印本：
-
-Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Zenodo. https://doi.org/10.5281/zenodo.20552862
+Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Working paper, 2026. https://github.com/isclin123/low-fpr-mia-reliability

@@ -1,13 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this reproducibility package, please cite the archived Zenodo record and the associated manuscript."
-title: "Finite-Sample Reliability of Low-FPR Membership Inference Audits: Reproducibility Package"
-version: "v1.0.0"
-date-released: "2026-06-05"
-doi: "10.5281/zenodo.20552369"
+message: "If you use this code or the paper, please cite the paper."
+title: "Finite-Sample Reliability of Low-FPR Membership Inference Audits: Code and Data"
 authors:
   - family-names: "Yi"
     given-names: "Sicheng"
+    affiliation: "Binghamton University"
 type: software
 license: "MIT"
-abstract: "Code, score arrays, derived tables, figures, appendix checks, and documentation supporting the manuscript Finite-Sample Reliability of Low-FPR Membership Inference Audits."
-repository-artifact: "https://doi.org/10.5281/zenodo.20552369"
+repository-code: "https://github.com/isclin123/low-fpr-mia-reliability"
+abstract: "Code, score arrays, derived tables, figures, appendix checks, and documentation supporting the paper Finite-Sample Reliability of Low-FPR Membership Inference Audits."
+preferred-citation:
+  type: report
+  title: "Finite-Sample Reliability of Low-FPR Membership Inference Audits"
+  authors:
+    - family-names: "Yi"
+      given-names: "Sicheng"
+      affiliation: "Binghamton University"
+  year: 2026
+  month: 10
+  url: "https://github.com/isclin123/low-fpr-mia-reliability/blob/main/paper/finite-sample-reliability-low-fpr-mia-audits.pdf"
