@@ -1,0 +1,12 @@
+paper,reference,audit_sample_sizes,low_fpr_interval,threshold_tie_handling,sample_size_sensitivity,false_positive_budget,reusable_protocol
+Shokri17,"Shokri et al., Membership inference attacks against machine learning models (IEEE S&P 2017)",P,N,P,N,N,N
+Yeom18,"Yeom et al., Privacy risk in machine learning: analyzing the connection to overfitting (IEEE CSF 2018)",P,N,P,N,N,N
+Salem19,"Salem et al., ML-Leaks (NDSS 2019)",P,N,P,N,N,P
+Carlini22,"Carlini et al., Membership inference attacks from first principles (IEEE S&P 2022)",P,N,P,N,P,N
+Watson22,"Watson et al., On the importance of difficulty calibration in membership inference attacks (ICLR 2022)",P,N,P,N,P,N
+Rezaei21,"Rezaei and Liu, On the difficulty of membership inference attacks (CVPR 2021)",P,N,P,N,P,N
+Zarifzadeh24,"Zarifzadeh et al., Low-cost high-power membership inference attacks (ICML 2024)",P,N,P,N,P,P
+Leemann23,"Leemann et al., Gaussian membership inference privacy (preprint 2023)",P,N,P,N,P,N
+Dionysiou23,"Dionysiou and Athanasopoulos, SoK: membership inference is harder than previously thought (PoPETs 2023)",P,N,P,N,P,N
+Jebreel26,"Jebreel et al., Revisiting the LiRA membership inference attack under realistic assumptions (preprint 2026)",P,N,P,N,P,P
+Jalko26,"Jalko et al., On reliability of efficient membership inference vulnerability evaluation (preprint 2026)",P,N,P,Y,P,P

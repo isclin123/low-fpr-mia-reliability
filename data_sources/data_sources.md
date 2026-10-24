@@ -4,7 +4,7 @@ Last updated: 2026-06-03
 
 ## Summary
 
-Core and expanded raw datasets have been downloaded or cached in `data_sources/`.
+Raw files are not included in this repository. To rerun preprocessing, download each dataset from the source below into the listed folder.
 
 Raw data locations:
 

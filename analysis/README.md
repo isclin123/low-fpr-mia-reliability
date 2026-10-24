@@ -1,37 +1,42 @@
-# 05 Analysis
+# Analysis
 
-Purpose: experiment scripts, run configs, metric tables, and analysis logs.
+Code for the experiments, the audit tool, and the appendix checks. Commands are in `../docs/REPRODUCE.md`.
 
-Current status:
-- Reusable pipeline exists for data loading, model training, attack-score extraction, metrics, bootstrap intervals, fixed-threshold intervals, and sample-size sensitivity.
-- The score-array audit tool exists in `src/mia_eval/audit_tool.py` with CLI entry point `run_audit_tool.py`.
-- Expanded tabular stage1 results, final CI hardening, reproducibility smoke tests, and Q1 strengthening outputs are present under `results/`.
-- The result directory is intentionally large. The largest folders are `expanded_tabular_stage1/` and `core/`.
+## Library (`src/mia_eval/`)
 
-Main entry points:
-- Run full experiments: `run_experiment.py`
-- Run score-array audit tool: `run_audit_tool.py`
-- Generate expanded figures/tables: `generate_expanded_outputs.py`
-- Generate final manuscript tables: `generate_final_tables.py`
-- Final CI hardening: `run_final_ci_hardening.py`
-- Q1 stronger-score appendix: `run_q1_stronger_score_appendix.py`
-- Q1 label-uncertainty stress test: `run_q1_label_uncertainty_stress.py`
-- Manuscript v2 tie-block (interpolation-regime) analysis: `tie_block_analysis.py`; Table 5 rows: `make_table5.py`
+| Module | Contents |
+|---|---|
+| `data.py` | Dataset loading, cleaning, and member/non-member splits |
+| `models.py` | Target-model families and training |
+| `attacks.py` | Negative loss, confidence, negative entropy, and modified-entropy scores |
+| `metrics.py` | AUC and the tie-aware low-FPR operating point |
+| `bootstrap.py`, `intervals.py` | Stratified bootstrap and fixed-threshold Wilson intervals |
+| `subsampling.py` | Balanced audit-size subsampling and tail-budget warnings |
+| `experiments.py` | Full-grid runner |
+| `audit_tool.py` | Score-array audit tool (CLI: `run_audit_tool.py`) |
+| `calibration.py` | Platt and isotonic calibration helpers |
 
-Important code:
-- `src/mia_eval/data.py`
-- `src/mia_eval/models.py`
-- `src/mia_eval/attacks.py`
-- `src/mia_eval/experiments.py`
-- `src/mia_eval/audit_tool.py`
-- `src/mia_eval/intervals.py`
-- `src/mia_eval/subsampling.py`
+## Scripts
 
-Indexes:
-- Results map: `results/README.md`
-- Audit-tool schema: `docs/audit_tool_schema.md`
-- Audit-tool interpretation guide: `docs/audit_tool_interpretation_guide.md`
+| Script | Purpose |
+|---|---|
+| `run_experiment.py` | Full 5 x 5 grid: train targets, extract scores, compute metrics and subsampling |
+| `run_audit_tool.py` | Audit any member/non-member score arrays |
+| `run_final_ci_hardening.py` | 1,000-replicate bootstrap intervals for the headline rows |
+| `generate_expanded_outputs.py` | Grid figures and model-comparison summary |
+| `generate_final_tables.py` | Summary and appendix tables |
+| `tie_block_analysis.py`, `make_table5.py` | Tie-block analysis and Table 5 rows |
+| `run_extratrees_sanity_check.py` | Extra-trees leakage and saturation checks |
+| `run_reference_centered_scores.py` | Reference-centered score check |
+| `run_shadow_score_check.py` | Shadow-model likelihood-ratio score check |
+| `run_tie_rule_sensitivity.py` | Strict, randomized, and inclusive tie rules |
+| `run_split_seed_sensitivity.py` | Repeated splits and seeds |
+| `run_label_uncertainty_check.py` | Symmetric audit-label corruption |
+| `generate_appendix_figures.py`, `generate_appendix_summary_figures.py` | Appendix figures |
 
-Optional R usage:
-- R/RStudio can be used for supplementary statistical checks, plotting, or manuscript-support analysis.
-- Keep the core reproducible experiment pipeline in Python unless there is a specific reason to bridge languages.
+## Other folders
+
+- `results/`: generated outputs; see `results/README.md`.
+- `configs/`: grid configuration.
+- `docs/`: audit-tool usage, output schema, and interpretation guide.
+- `examples/`: small example score files for testing the audit tool.

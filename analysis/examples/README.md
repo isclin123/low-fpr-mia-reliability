@@ -2,13 +2,11 @@
 
 This directory contains small score-array examples for `analysis/run_audit_tool.py`.
 
-The examples are sampled from the existing core `credit_default` / `random_forest` attack-score artifact. They are intended for CLI/API validation and documentation, not for final paper evidence.
+The examples hold 1,000 members and 1,000 non-members sampled from Credit Default random-forest scores of an earlier development run. They are intended for CLI/API validation and documentation, not as paper evidence.
 
 ## Regenerate examples
 
-```bash
-python3 analysis/examples/make_audit_tool_examples.py
-```
+`make_audit_tool_examples.py` samples from `analysis/results/core/`, which is not included in this repository. Pass `--source` to sample from another score file, for example `analysis/results/expanded_tabular_stage1/attack_scores/credit_default/random_forest/attack_scores.npz`.
 
 Outputs:
 
@@ -18,7 +16,7 @@ Outputs:
 ## Run the NPZ example
 
 ```bash
-python3 analysis/run_audit_tool.py \
+python analysis/run_audit_tool.py \
   --input analysis/examples/example_scores.npz \
   --input-format npz \
   --output-dir analysis/results/audit_tool_example_npz \
@@ -33,7 +31,7 @@ python3 analysis/run_audit_tool.py \
 ## Run the CSV example
 
 ```bash
-python3 analysis/run_audit_tool.py \
+python analysis/run_audit_tool.py \
   --input analysis/examples/example_scores.csv \
   --input-format csv \
   --output-dir analysis/results/audit_tool_example_csv \

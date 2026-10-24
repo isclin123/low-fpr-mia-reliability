@@ -1,0 +1,11 @@
+model,target_fpr,sum,count
+extra_trees,0.001,20,20
+extra_trees,0.01,12,20
+hist_gradient_boosting,0.001,4,20
+hist_gradient_boosting,0.01,0,20
+logistic_regression,0.001,2,20
+logistic_regression,0.01,0,20
+random_forest,0.001,20,20
+random_forest,0.01,12,20
+small_mlp,0.001,6,20
+small_mlp,0.01,0,20

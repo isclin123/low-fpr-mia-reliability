@@ -1,11 +1,12 @@
-# 04 Data Cleaned
+# Processed Data
 
-Purpose: cleaned datasets, split files, data dictionaries, and preprocessing logs.
+Cleaned datasets and the member/non-member splits used in the paper, for `credit_default`, `covertype`, `adult_income`, `bank_marketing`, and `diabetes_readmission`.
 
-Current status:
-- Cleaned datasets and reproducible member/non-member splits are present for `credit_default`, `covertype`, `adult_income`, `bank_marketing`, and `diabetes_readmission`.
-- Each dataset has `cleaned_dataset.npz`, `member_nonmember_split.npz`, `metadata.json`, and `data_dictionary.md`.
-- Shared preprocessing log: `preprocessing_log.md`.
+Each dataset folder has:
 
-Next action:
-- Use these cleaned arrays and split records as the data source for final availability, reproducibility, and integrity checks.
+- `cleaned_dataset.npz`: feature matrix and labels after cleaning;
+- `member_nonmember_split.npz`: the stratified 50/50 split (seed 20260602);
+- `metadata.json`: sizes, feature counts, and preprocessing settings;
+- `data_dictionary.md`: feature descriptions.
+
+`preprocessing_log.md` records the cleaning steps. These files are derived from public third-party datasets and remain subject to the upstream terms; see `../data_sources/data_sources.md`.

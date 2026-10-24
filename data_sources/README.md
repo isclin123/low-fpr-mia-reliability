@@ -1,11 +1,8 @@
-# 03 Data Raw
+# Data Sources
 
-Purpose: immutable raw datasets and download/source notes.
+Raw dataset files are not included in this repository.
 
-Current status:
-- Raw files for `credit_default` and `covertype` are present.
-- Data provenance is recorded in `data_sources.md`.
+- `data_sources.md`: source URLs, DOIs, access dates, file sizes, and SHA-256 checksums for each dataset, with the folder where `analysis/src/mia_eval/data.py` expects the raw files.
+- `dataset_selection.md`: why these five datasets were chosen.
 
-Next action:
-- Implement dataset loading and preprocessing in `../analysis/src/mia_eval/data.py`.
-- Create cleaned data and reproducible splits in `../data_processed/`.
+The cleaned arrays in `../data_processed/` are enough to rerun every experiment. Download the raw files only if you want to rerun preprocessing (`run_experiment.py --prepare-data`).

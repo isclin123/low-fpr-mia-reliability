@@ -1,6 +1,6 @@
 # Reusable Audit Tool Run Summary
 
-Generated: 2026-06-03T11:06:35-04:00
+Generated: 2026-10-24T14:23:42-04:00
 
 ## Input
 
@@ -36,10 +36,10 @@ Generated: 2026-06-03T11:06:35-04:00
 
 | Attack Score | AUC |
 | --- | ---: |
-| neg_loss | 0.7699 |
-| modified_entropy | 0.7699 |
-| confidence | 0.7425 |
-| neg_entropy | 0.7425 |
+| neg_loss | 0.7573 |
+| modified_entropy | 0.7573 |
+| confidence | 0.7302 |
+| neg_entropy | 0.7302 |
 
 ## Tail-Resolution Warnings
 

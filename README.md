@@ -5,52 +5,79 @@
 
 # Finite-Sample Reliability of Low-FPR Membership Inference Audits
 
-Paper: [`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf) (working paper, October 2026)
+Sicheng Yi, Binghamton University. Working paper, October 2026.
 
-Author: Sicheng Yi, Binghamton University
+**Paper:** [`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf)
 
-This repository supports the paper "Finite-Sample Reliability of Low-FPR Membership Inference Audits". It contains the project-authored code, reproduction commands, lightweight processed/split arrays, score arrays, final derived tables, figure source outputs, appendix-check outputs, and manuscript-support documentation needed to inspect the reported finite-sample low-FPR membership-inference audit results.
+Membership inference attacks are summarized by the true-positive rate at a low false-positive rate, such as TPR@0.1%FPR. This project treats that number as a finite-sample estimate and asks what it estimates and how precisely. It provides a reporting protocol (tie-aware operating point, stratified bootstrap intervals that re-select the threshold, a false-positive-budget diagnostic `n_N * alpha`, and audit-size subsampling), released as an audit tool that takes member and non-member score arrays from any attack.
 
-## Scope
+Main findings on 25 tabular dataset-model settings:
 
-The repository is a reproducibility package for the paper, not a redistribution of the original third-party raw datasets. The October 2026 tie-block analysis (Section 5.3 and Table 5 of the paper) is in `analysis/tie_block_analysis.py`.
+- Changing only the tie rule moves TPR@0.1%FPR for the same scores from 0 to 0.365 to 0.999.
+- In all 40 random-forest and extra-trees rows at 0.1% FPR, no score lies above the threshold, so the reported TPR equals `alpha * a / b`, the likelihood ratio of the top block of tied scores. One such value rests on 41 non-member records.
+- In that regime, conditional Wilson intervals differ from the bootstrap by factors of 0.10 to 15.5, while a delta-method formula based on the tied counts matches it.
 
-Included materials:
+## Repository layout
 
-- analysis code and reusable score-array audit tooling under `analysis/`;
-- dependency files, smoke examples, configs, and reproduction commands;
-- cleaned/split arrays and metadata under `data_processed/`;
-- main expanded-grid score arrays, metrics, confidence intervals, subsampling outputs, and sample-size requirement summaries, excluding trained model caches;
-- final main tables, appendix tables, expanded figures, Q1 appendix figures, diagnostics, and figure captions under `figures_tables/`;
-- Q1 reference-centered score, bounded shadow-model score, tie-rule, split/seed, label-uncertainty, ExtraTrees sanity, and final CI hardening outputs;
-- the current paper PDF under `paper/`, and the June 2026 manuscript PDF/TeX under `release/manuscript_package/` for traceability.
+```text
+paper/              the paper (PDF)
+analysis/
+  src/mia_eval/     library: data loading, models, attack scores, metrics, intervals, audit tool
+  run_*.py          experiment and check scripts
+  generate_*.py     figure and table generation
+  results/          generated outputs (score arrays, metrics, intervals, checks)
+  configs/ docs/ examples/
+data_processed/     cleaned arrays and member/non-member splits for the five datasets
+data_sources/       dataset provenance (raw files are not redistributed)
+figures_tables/     figures and tables used in the paper
+docs/REPRODUCE.md   commands to reproduce every result
+```
 
-Excluded materials:
+## Quick start
 
-- raw third-party dataset files from UCI or scikit-learn;
-- trained model cache files under `analysis/results/*/models/`, which are large and regenerable from documented commands;
-- transient build files, Python caches, and local temporary files.
-- packaged submission zip files.
+```bash
+python -m pip install -r analysis/requirements-lock.txt
 
-## Reproduction Entry Points
+python analysis/run_audit_tool.py \
+  --input analysis/examples/example_scores.npz \
+  --input-format npz \
+  --output-dir quickstart_output \
+  --n-bootstrap 25 --n-repeats 10 --sample-sizes 250 500
+```
 
-Start with:
+The output folder then contains point metrics, bootstrap and Wilson intervals, subsampling summaries, tail-budget warnings, diagnostic figures, and a text summary (`run_summary.md`).
 
-- `release/reproducibility_package/README.md`
-- `release/reproducibility_package/environment.md`
-- `release/reproducibility_package/commands.md`
-- `release/reproducibility_package/data_and_outputs_manifest.md`
+To audit your own attack, save member and non-member scores (larger means more member-like) as `member_<score>` / `nonmember_<score>` arrays in an `.npz` file or as a CSV with a membership column. See `analysis/docs/audit_tool_usage.md`.
 
-The main command file documents the fast smoke path, expanded tabular run, final confidence-interval hardening, final table/figure generation, reference-centered compatibility check, bounded shadow-model score-array check, tie-rule sensitivity check, split/seed sensitivity check, and label-uncertainty check.
+## Where each result comes from
 
-## Data and Licence Notes
+| Paper | Script | Output |
+|---|---|---|
+| Table 2 (datasets) | `analysis/generate_final_tables.py` | `figures_tables/final_tables/table1_dataset_split_summary.*` |
+| Table 3, Figures 1-2 (model families) | `analysis/run_experiment.py`, `analysis/generate_expanded_outputs.py` | `analysis/results/expanded_tabular_stage1/`, `figures_tables/expanded/` |
+| Table 4, Figure 3 (low-FPR intervals) | `analysis/run_final_ci_hardening.py` | `analysis/results/final_ci_hardening/` |
+| Table 5 (tie block) | `analysis/tie_block_analysis.py`, `analysis/make_table5.py` | `analysis/results/tie_block_analysis/` |
+| Tables 6-7, Figure 4 (audit size) | `analysis/run_experiment.py`, `analysis/generate_final_tables.py` | `figures_tables/final_tables/`, `figures_tables/appendix_tables/` |
+| Appendix A (reporting audit) | hand-coded | `analysis/results/reporting_practice_audit/` |
+| Appendices B-C (outputs, bootstrap widths) | `analysis/generate_final_tables.py` | `figures_tables/appendix_tables/` |
+| Appendix D (extra-trees checks) | `analysis/run_extratrees_sanity_check.py` | `analysis/results/extratrees_sanity_check/` |
+| Appendix E (reference-centered scores) | `analysis/run_reference_centered_scores.py` | `analysis/results/reference_centered_scores/` |
+| Appendix F (label noise) | `analysis/run_label_uncertainty_check.py` | `analysis/results/label_uncertainty_check/` |
+| Appendix G (shadow-model score) | `analysis/run_shadow_score_check.py` | `analysis/results/shadow_score_check/` |
+| Appendix H (tie rule) | `analysis/run_tie_rule_sensitivity.py` | `analysis/results/tie_rule_sensitivity/` |
+| Appendix I (split and seed) | `analysis/run_split_seed_sensitivity.py` | `analysis/results/split_seed_sensitivity/` |
+| Appendix figures | `analysis/generate_appendix_figures.py`, `analysis/generate_appendix_summary_figures.py` | `figures_tables/appendix/` |
 
-The original raw datasets are public third-party datasets and should be obtained and cited through their source repositories. This archive does not claim a new licence over those raw datasets or over upstream dataset content. Processed/split arrays are included only to support reproducibility and remain subject to upstream dataset terms where applicable.
+Two run names come from the pipeline: `expanded_tabular_stage1` is the full grid with 50 bootstrap replicates, and `final_ci_hardening` holds the 1,000-replicate intervals used for the headline rows. The table file numbers in `figures_tables/` follow the pipeline, not the paper.
 
-Project-authored code is released under the MIT License. Project-authored documentation, generated figures, tables, manifests, and figure/table source data are released under CC BY 4.0 unless a file states otherwise. See `NOTICE.md`, `LICENSE_MIT.txt`, and the release notes for details.
+Full commands, including the complete grid rerun, are in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
+## Data and licence
+
+The five datasets are public (UCI Machine Learning Repository; Covertype via scikit-learn). Raw files are not redistributed; `data_sources/data_sources.md` lists sources, access dates, and checksums. Cleaned arrays and splits under `data_processed/` are included for reproducibility and remain subject to the upstream terms.
+
+Code is released under the MIT License (`LICENSE`). Generated figures, tables, and documentation are released under CC BY 4.0. See `NOTICE.md`.
 
 ## Citation
-
-If you use this code or the paper, please cite:
 
 Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Working paper, 2026. https://github.com/isclin123/low-fpr-mia-reliability
