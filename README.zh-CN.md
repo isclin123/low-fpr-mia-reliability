@@ -5,9 +5,7 @@
 
 # 低误报率成员推断审计的有限样本可靠性
 
-Sicheng Yi，Binghamton University。Working paper，2026 年 10 月。
-
-**论文：** [`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf)
+Sicheng Yi，Binghamton University，2026 年 10 月。
 
 成员推断攻击（MIA）的强度通常用低误报率下的真阳性率来概括，例如 TPR@0.1%FPR。本项目把这个数字当作有限样本估计，研究它到底估计的是什么、精度有多高。项目给出一套报告协议：考虑并列分数（tie）的工作点、每次重抽样都重新选阈值的分层 bootstrap 区间、假阳性预算诊断量 `n_N * alpha`，以及审计样本量子抽样。协议实现为一个审计工具，输入任意攻击产生的成员/非成员分数数组即可使用。
 
