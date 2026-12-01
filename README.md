@@ -18,7 +18,6 @@ Main findings on 25 tabular dataset-model settings:
 ## Repository layout
 
 ```text
-paper/              the paper (PDF)
 analysis/
   src/mia_eval/     library: data loading, models, attack scores, metrics, intervals, audit tool
   run_*.py          experiment and check scripts
@@ -47,29 +46,6 @@ The output folder then contains point metrics, bootstrap and Wilson intervals, s
 
 To audit your own attack, save member and non-member scores (larger means more member-like) as `member_<score>` / `nonmember_<score>` arrays in an `.npz` file or as a CSV with a membership column. See `analysis/docs/audit_tool_usage.md`.
 
-## Where each result comes from
-
-| Paper | Script | Output |
-|---|---|---|
-| Table 2 (datasets) | `analysis/generate_final_tables.py` | `figures_tables/final_tables/table1_dataset_split_summary.*` |
-| Table 3, Figures 1-2 (model families) | `analysis/run_experiment.py`, `analysis/generate_expanded_outputs.py` | `analysis/results/expanded_tabular_stage1/`, `figures_tables/expanded/` |
-| Table 4, Figure 3 (low-FPR intervals) | `analysis/run_final_ci_hardening.py` | `analysis/results/final_ci_hardening/` |
-| Table 5 (tie block) | `analysis/tie_block_analysis.py`, `analysis/make_table5.py` | `analysis/results/tie_block_analysis/` |
-| Tables 6-7, Figure 4 (audit size) | `analysis/run_experiment.py`, `analysis/generate_final_tables.py` | `figures_tables/final_tables/`, `figures_tables/appendix_tables/` |
-| Appendix A (reporting audit) | hand-coded | `analysis/results/reporting_practice_audit/` |
-| Appendices B-C (outputs, bootstrap widths) | `analysis/generate_final_tables.py` | `figures_tables/appendix_tables/` |
-| Appendix D (extra-trees checks) | `analysis/run_extratrees_sanity_check.py` | `analysis/results/extratrees_sanity_check/` |
-| Appendix E (reference-centered scores) | `analysis/run_reference_centered_scores.py` | `analysis/results/reference_centered_scores/` |
-| Appendix F (label noise) | `analysis/run_label_uncertainty_check.py` | `analysis/results/label_uncertainty_check/` |
-| Appendix G (shadow-model score) | `analysis/run_shadow_score_check.py` | `analysis/results/shadow_score_check/` |
-| Appendix H (tie rule) | `analysis/run_tie_rule_sensitivity.py` | `analysis/results/tie_rule_sensitivity/` |
-| Appendix I (split and seed) | `analysis/run_split_seed_sensitivity.py` | `analysis/results/split_seed_sensitivity/` |
-| Appendix figures | `analysis/generate_appendix_figures.py`, `analysis/generate_appendix_summary_figures.py` | `figures_tables/appendix/` |
-
-Two run names come from the pipeline: `expanded_tabular_stage1` is the full grid with 50 bootstrap replicates, and `final_ci_hardening` holds the 1,000-replicate intervals used for the headline rows. The table file numbers in `figures_tables/` follow the pipeline, not the paper.
-
-Full commands, including the complete grid rerun, are in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
-
 ## Data and licence
 
 The five datasets are public (UCI Machine Learning Repository; Covertype via scikit-learn). Raw files are not redistributed; `data_sources/data_sources.md` lists sources, access dates, and checksums. Cleaned arrays and splits under `data_processed/` are included for reproducibility and remain subject to the upstream terms.
@@ -78,4 +54,4 @@ Code is released under the MIT License (`LICENSE`). Generated figures, tables, a
 
 ## Citation
 
-Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits. Working paper, 2026. https://github.com/isclin123/low-fpr-mia-reliability
+Yi, Sicheng. Finite-Sample Reliability of Low-FPR Membership Inference Audits, 2026. https://github.com/isclin123/low-fpr-mia-reliability
