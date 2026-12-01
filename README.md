@@ -5,9 +5,7 @@
 
 # Finite-Sample Reliability of Low-FPR Membership Inference Audits
 
-Sicheng Yi, Binghamton University. Working paper, October 2026.
-
-**Paper:** [`paper/finite-sample-reliability-low-fpr-mia-audits.pdf`](paper/finite-sample-reliability-low-fpr-mia-audits.pdf)
+Sicheng Yi, Binghamton University, October 2026.
 
 Membership inference attacks are summarized by the true-positive rate at a low false-positive rate, such as TPR@0.1%FPR. This project treats that number as a finite-sample estimate and asks what it estimates and how precisely. It provides a reporting protocol (tie-aware operating point, stratified bootstrap intervals that re-select the threshold, a false-positive-budget diagnostic `n_N * alpha`, and audit-size subsampling), released as an audit tool that takes member and non-member score arrays from any attack.
 
